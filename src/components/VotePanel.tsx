@@ -32,7 +32,7 @@ export default function VotePanel({ report }: { report: WeatherReport }) {
   });
 
   return (
-    <section className="glass-card p-4">
+    <section className="glass-card p-4 sm:p-5">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-black text-white">Will you play badminton today?</h2>
@@ -41,14 +41,14 @@ export default function VotePanel({ report }: { report: WeatherReport }) {
           </p>
         </div>
       </div>
-      <div className="mt-4 grid gap-2 sm:grid-cols-3">
+      <div className="mt-4 grid grid-cols-3 gap-2">
         {voteOptions.map((option) => {
           const Icon = option.icon;
           const selected = myVote?.response === option.response;
           return (
             <motion.button
               key={option.response}
-              className={`btn h-14 ${option.className} ${selected ? 'glow-selected ring-4 ring-white/20' : ''}`}
+              className={`btn h-[3.25rem] px-2 text-xs sm:h-14 sm:px-4 sm:text-sm ${option.className} ${selected ? 'glow-selected ring-4 ring-white/20' : ''}`}
               disabled={mutation.isPending}
               onClick={() => mutation.mutate(option.response)}
               whileHover={{ y: -2, scale: 1.02 }}

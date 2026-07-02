@@ -47,7 +47,43 @@ export default function History() {
         {filtered.length === 0 ? (
           <div className="p-5 text-sm text-slate-300">No weather reports match this filter.</div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          <div className="grid gap-3 p-3 sm:hidden">
+            {filtered.map((report) => {
+              const yesCount = report.votes.filter((vote) => vote.response === 'Yes').length;
+              const style = scoreStyles[report.score];
+              const outcome = yesCount >= 8 ? 'Played' : yesCount > 0 ? 'Short squad' : 'No game';
+              const outcomeClass =
+                yesCount >= 8
+                  ? 'bg-emerald-400/15 text-emerald-100 ring-emerald-300/30'
+                  : yesCount > 0
+                    ? 'bg-yellow-300/15 text-yellow-100 ring-yellow-300/30'
+                    : 'bg-red-400/15 text-red-100 ring-red-300/30';
+
+              return (
+                <article key={report.id} className="rounded-md border border-white/10 bg-white/[0.06] p-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-black text-white">{format(parseISO(report.report_date), 'MMM d, yyyy')}</p>
+                      <p className="text-xs text-slate-400">{format(parseISO(report.report_date), 'EEEE')}</p>
+                    </div>
+                    <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-black ring-1 ${outcomeClass}`}>{outcome}</span>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-black ring-1 ${style.accent} ${style.text} ${style.ring}`}>
+                      {report.score}
+                    </span>
+                    <span className="rounded-full border border-white/[0.12] bg-white/10 px-3 py-1 text-xs font-black text-white">{yesCount} attending</span>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-slate-400">
+                    {report.temperature.toFixed(1)} deg C | {report.humidity.toFixed(0)}% humidity | {report.rain_probability.toFixed(0)}% rain
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="border-b border-white/10 bg-white/[0.08] text-xs uppercase tracking-[0.16em] text-slate-400">
                 <tr>
@@ -80,7 +116,7 @@ export default function History() {
                           {report.score}
                         </span>
                         <p className="mt-2 text-xs text-slate-400">
-                          {report.temperature.toFixed(1)}°C · {report.humidity.toFixed(0)}% humidity · {report.rain_probability.toFixed(0)}% rain
+                          {report.temperature.toFixed(1)} deg C | {report.humidity.toFixed(0)}% humidity | {report.rain_probability.toFixed(0)}% rain
                         </p>
                       </td>
                       <td className="px-4 py-4">
@@ -95,6 +131,7 @@ export default function History() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </section>
     </div>

@@ -31,7 +31,7 @@ export default function WeatherTimeline({ report }: { report: WeatherReport }) {
           return (
             <motion.article
               key={item.label}
-              className="glass-card min-w-[220px] snap-start p-4"
+              className="glass-card min-w-[76%] snap-start p-4 sm:min-w-[220px]"
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.08 }}
@@ -41,7 +41,7 @@ export default function WeatherTimeline({ report }: { report: WeatherReport }) {
                 <p className="font-black text-white">{item.label}</p>
                 <Icon className="text-sky-300" size={26} />
               </div>
-              <p className="text-3xl font-black text-white">{Math.round(item.temp)}°C</p>
+              <p className="text-3xl font-black text-white">{Math.round(item.temp)} deg C</p>
               <p className="mt-1 text-sm text-slate-300">{Math.round(item.rain)}% rain chance</p>
               <span className="mt-4 inline-flex rounded-full border border-white/[0.12] bg-white/10 px-3 py-1 text-xs font-black text-emerald-200">
                 {item.score} play score

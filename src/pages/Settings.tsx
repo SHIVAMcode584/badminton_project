@@ -31,7 +31,7 @@ const settingGroups: Array<{
     title: 'Good range',
     icon: Wind,
     fields: [
-      ['good_temp_margin', 'Temperature margin', 'deg C outside Very Good'],
+      ['good_temp_margin', 'Temperature margin', 'deg C margin'],
       ['good_max_humidity', 'Max humidity', '%'],
       ['good_max_rain', 'Max rain chance', '%'],
       ['good_max_wind', 'Max wind speed', 'km/h'],
@@ -138,7 +138,7 @@ export default function Settings() {
                 {group.fields.map(([field, label, suffix]) => (
                   <label key={field} className="block">
                     <span className="mb-1 block text-sm font-semibold text-slate-200">{label}</span>
-                    <div className="flex overflow-hidden rounded-md border border-white/[0.12] bg-white/[0.08] focus-within:ring-2 focus-within:ring-emerald-300/30">
+                    <div className="flex min-h-11 overflow-hidden rounded-md border border-white/[0.12] bg-white/[0.08] focus-within:ring-2 focus-within:ring-emerald-300/30">
                       <input
                         className="w-full border-0 bg-transparent px-3 py-2 text-sm text-white outline-none"
                         name={field}
@@ -146,7 +146,7 @@ export default function Settings() {
                         step="0.1"
                         defaultValue={String(settings[field])}
                       />
-                      <span className="grid min-w-20 place-items-center border-l border-white/10 bg-white/[0.08] px-2 text-xs font-bold text-slate-300">
+                      <span className="grid w-24 shrink-0 place-items-center border-l border-white/10 bg-white/[0.08] px-2 text-center text-[11px] font-bold leading-tight text-slate-300 sm:text-xs">
                         {suffix}
                       </span>
                     </div>

@@ -7,8 +7,8 @@ export default function WeatherMetric({ icon: Icon, label, value }: { icon: Luci
       <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-md bg-white/10 text-emerald-300 shadow-sm">
         <Icon size={19} />
       </div>
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 sm:text-xs sm:tracking-[0.16em]">{label}</p>
-      <p className="mt-1 break-words text-lg font-black text-white sm:text-xl">{value}</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400 sm:text-xs sm:tracking-[0.16em]">{label}</p>
+      <p className="mt-1 break-words text-base font-black text-white sm:text-xl">{value}</p>
     </motion.div>
   );
 }

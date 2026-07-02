@@ -52,7 +52,7 @@ export default function AttendanceLive({ date }: { date: string }) {
   const message = readyCount >= 8 ? 'Enough players for doubles matches.' : `Need ${matchNeed} more players.`;
 
   return (
-    <section className="glass-card p-4">
+    <section className="glass-card p-4 sm:p-5">
       <div className="mb-4 flex items-start gap-2 sm:items-center">
         <div className="grid h-10 w-10 place-items-center rounded-md bg-emerald-400/15 text-emerald-300">
           <UsersRound size={20} />
@@ -71,10 +71,10 @@ export default function AttendanceLive({ date }: { date: string }) {
             layout
             whileHover={{ y: -2 }}
           >
-            <p className="text-[10px] font-black uppercase tracking-[0.08em] sm:text-xs sm:tracking-[0.14em]">{response}</p>
+            <p className="text-[9px] font-black uppercase tracking-[0.06em] sm:text-xs sm:tracking-[0.14em]">{response}</p>
             <motion.p
               key={counts[response]}
-              className="text-2xl font-black text-white sm:text-3xl"
+              className="text-2xl font-black leading-tight text-white sm:text-3xl"
               initial={{ y: 8, opacity: 0, scale: 0.94 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
             >
@@ -84,7 +84,7 @@ export default function AttendanceLive({ date }: { date: string }) {
         ))}
       </div>
 
-      <div className="mt-4 rounded-md border border-white/10 bg-white/[0.08] p-4">
+      <div className="mt-4 rounded-md border border-white/10 bg-white/[0.08] p-3 sm:p-4">
         <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-black text-white">
@@ -112,7 +112,7 @@ export default function AttendanceLive({ date }: { date: string }) {
           votes.map((vote) => {
             const name = vote.profiles?.full_name || vote.profiles?.name || vote.profiles?.email || 'Player';
             return (
-              <motion.div key={vote.id} className="rounded-md border border-white/10 bg-white/[0.08] p-3" layout whileHover={{ y: -2 }}>
+              <motion.div key={vote.id} className="min-w-0 rounded-md border border-white/10 bg-white/[0.08] p-3" layout whileHover={{ y: -2 }}>
                 <div className="flex min-w-0 items-center gap-3">
                   {vote.profiles?.avatar_url ? (
                     <img className="h-10 w-10 shrink-0 rounded-full object-cover" src={vote.profiles.avatar_url} alt="" />

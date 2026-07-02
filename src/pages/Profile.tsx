@@ -27,7 +27,7 @@ export default function Profile() {
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-300">Profile</p>
         <h2 className="text-2xl font-black text-white">Your player details</h2>
       </div>
-      <form className="panel space-y-4 p-5" onSubmit={save}>
+      <form className="panel space-y-4 p-4 sm:p-5" onSubmit={save}>
         <label className="block">
           <span className="mb-1 block text-sm font-semibold text-slate-200">Name</span>
           <input className="field" value={name} onChange={(event) => setName(event.target.value)} required />

@@ -38,21 +38,21 @@ export default function Login() {
     <main className="relative grid min-h-screen place-items-center overflow-hidden px-3 py-4 text-white sm:px-4 sm:py-8">
       <AnimatedBackground />
       <motion.section
-        className="grid w-full max-w-5xl overflow-hidden rounded-lg border border-white/[0.12] bg-white/[0.08] shadow-[0_24px_100px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:grid-cols-[1fr_420px]"
+        className="grid w-full max-w-5xl overflow-hidden rounded-lg border border-white/[0.12] bg-white/[0.08] shadow-[0_18px_70px_rgba(0,0,0,0.42)] backdrop-blur-2xl sm:shadow-[0_24px_100px_rgba(0,0,0,0.45)] lg:grid-cols-[minmax(0,1fr)_420px]"
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <div className="relative overflow-hidden p-6 sm:p-10">
+        <div className="relative overflow-hidden p-5 sm:p-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(34,197,94,0.30),transparent_34%),radial-gradient(circle_at_85%_10%,rgba(56,189,248,0.24),transparent_34%)]" />
           <div className="relative">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-emerald-300">🏸 CourtCast</p>
-            <h1 className="mt-5 max-w-xl text-3xl font-black tracking-normal sm:text-5xl">Know the weather. Gather the squad.</h1>
-            <div className="mt-8 grid gap-3 text-sm font-medium text-slate-200">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300 sm:text-sm sm:tracking-[0.22em]">CourtCast</p>
+            <h1 className="mt-4 max-w-xl text-3xl font-black leading-tight tracking-normal sm:mt-5 sm:text-5xl">Know the weather. Gather the squad.</h1>
+            <div className="mt-5 grid gap-3 text-sm font-medium text-slate-200 sm:mt-8">
               <p className="flex items-start gap-2">
-                <ShieldCheck size={18} /> Weather scored from temperature, humidity, rain, and wind.
+                <ShieldCheck className="mt-0.5 shrink-0" size={18} /> Weather scored from temperature, humidity, rain, and wind.
               </p>
               <p className="flex items-start gap-2">
-                <Mail size={18} /> Live attendance voting for your college group.
+                <Mail className="mt-0.5 shrink-0" size={18} /> Live attendance voting for your college group.
               </p>
             </div>
           </div>
